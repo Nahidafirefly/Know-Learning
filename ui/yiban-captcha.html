@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>验证码</title>
+    <link rel="stylesheet" href="https://castatic.fengkongcloud.cn/pr/v1.0.4/style/demo.css">
+</head>
+<body>
+<div id="shumei_captcha_wrapper">验证码加载中...</div>
+
+
+<script src="http://apps.bdimg.com/libs/jquery/1.9.0/jquery.js"></script>
+<script src="https://castatic.fengkongcloud.cn/pr/v1.0.4/smcp.min.js"></script>
+<script>
+    $(function () {
+        var captchaId = 'shumei_captcha_wrapper';
+
+        window._smReadyFuncs = [];
+        window.SMSdk = {
+            onBoxDataReady: function (boxData) { 
+                console.log('此时拿到的数据为boxData或者boxId', boxData);
+            },
+            ready: function (fn) {
+                fn && _smReadyFuncs.push(fn);
+            }
+        };
+        window._smConf = {
+            organization: 'IY3HadrRSlgwwKWo63gi', 
+            appId: 'Yiban_Web', 
+            publicKey: 'MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDJ7mRaU7N3VDstwAxCMy2QZFcL/yiEv9+Mr6n2YkX+dWa1O8jvWEi0/+4QGCqIfzry9LdyUnawEDCEcK7tR20GqBYl7hczOE7mv6t9C7tiGuqG++VEOwjjgfNqgrkzp+SuseOI8waN3kUT3Ok1irCcTbJXVwTB4jIK++5gtnZZjwIDAQAB', 
+            staticHost: 'static.portal101.cn', // 必填, 设置JS-SDK文件域名，建议填写static.portal101.cn
+        };
+
+
+        var url = (function () {
+            var isHttps = 'https:' === document.location.protocol;
+            var protocol = isHttps ? 'https://' : 'http://';
+            var fpJsPath = '/dist/web/v3.0.0/fp.min.js';
+            var url = protocol + _smConf.staticHost + fpJsPath;
+            return url;
+        })();
+
+        function dealSmDeviceId(cb) {
+            var smDeviceId = '';
+            var smDeviceIdReady = false;
+
+            SMSdk.ready(function () {
+                if (SMSdk.getDeviceId) {
+                    smDeviceId = SMSdk.getDeviceId();
+                }
+                if (!smDeviceIdReady) {
+                    smDeviceIdReady = true;
+                    
+                    cb && cb(smDeviceId);
+                }
+            });
+        }
+
+        var sm = document.createElement('script');
+        var s = document.getElementsByTagName('script')[0];
+        sm.src = url;
+        s.parentNode.insertBefore(sm, s);
+        
+        initSMCaptcha({
+            organization: 'IY3HadrRSlgwwKWo63gi', 
+            appendTo: captchaId,
+            appId: "Yiban_Web",
+            mode: "spatial_select",
+            autoShow: true 
+        }, function (SMCaptcha) {
+            const captchaUuid = SMCaptcha.captchaUuid;
+            
+            SMCaptcha.onSuccess(function (data) {
+                
+                console.log(data);
+                if (data.pass) {
+                    dealSmDeviceId(function (deviceId) {
+
+                        console.log(`data: {"rid": "${data['rid']}","deviceId":"${deviceId}"}`)
+                        // data.innerText = `{"rid": "${data['rid']}","deviceId":"${deviceId}"}`
+                 const resultJson = `{"rid": "${data['rid']}","yt":"${deviceId}"}`;
+
+                        
+                        console.log(`data: ${resultJson}`);
+
+                        
+                        const dataElement = document.createElement('div');
+                        dataElement.id = 'data';
+                        dataElement.innerText = resultJson;
+
+                        
+                        document.body.appendChild(dataElement);
+
+                    });
+                } else {
+                    
+
+                }
+            });
+        });
+    });
+</script>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+
+    #shumei_captcha_wrapper {
+
+        width: 500px;
+    }
+</style>
+</body>
+</html>

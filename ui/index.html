@@ -1,0 +1,579 @@
+<!doctype html>
+<!--
+  Know Learning (Chaoxing · Zhihuishu · Yiban Assistant) 1.23.0
+  Copyright (c) 2026 Yu Mile. All rights reserved.
+  SPDX-License-Identifier: LicenseRef-Academic-NonCommercial-1.0
+  Powered by DeepSeek（AI 辅助开发）
+-->
+<html lang="zh-CN" data-theme="linear" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="在一个本地工作台查看课程待办、任务进度与复习资料。">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#111b29">
+  <title>Know Learning · 一站式学习工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23175cc8'/%3E%3Cpath d='M18 34l9 9 19-21' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=1.27.0-workspace">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#main" data-goto="overview" aria-label="Know Learning 首页">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <span class="brand-name">Know Learning</span>
+        </span>
+      </a>
+
+      <nav class="view-tabs" aria-label="功能切换">
+        <button class="quick-link view-tab" type="button" data-view="overview" aria-current="true">总览</button>
+        <button class="quick-link view-tab" type="button" data-view="cx">学习通</button>
+        <button class="quick-link view-tab" type="button" data-view="zhs">智慧树</button>
+        <button class="quick-link view-tab" type="button" data-view="ityxb">传智</button>
+        <button class="quick-link view-tab" type="button" data-view="yuketang">雨课堂</button>
+        <button class="quick-link view-tab" type="button" data-view="yiban">易班</button>
+        <button class="quick-link view-tab" type="button" data-view="settings">设置</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="cmdk-trigger" id="cmdk-open" type="button" aria-label="打开命令面板" title="命令面板（Ctrl+K）" aria-expanded="false" aria-controls="cmdk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+        <div class="status-badges" aria-label="运行状态">
+          <span class="status-badge" id="badge-env">环境检测中…</span>
+          <span class="status-badge" id="badge-ai">AI 接口</span>
+          <span class="status-badge" id="badge-cx">学习通</span>
+          <span class="status-badge" id="badge-conn">连接中…</span>
+        </div>
+        <button class="btn btn-sm btn-primary" id="refresh-state" type="button">刷新状态</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="global-banner" id="global-banner" hidden></div>
+
+  <main class="main" id="main" tabindex="-1">
+    
+    <div class="view" data-view="overview" id="view-overview" hidden>
+      <section class="section" id="sec-overview">
+        <div class="hero hero-compact">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-sticker">本地学习工作台</span></p>
+            <h1 class="hero-title">课程待办与复习资料</h1>
+            <p class="hero-sub">在这里切换学习平台、查看课程待办和运行进度，或查找已导出的复习 Word。</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" id="ov-goto-cx">打开学习通待办</button>
+              <button class="btn btn-glass" type="button" id="ov-goto-run-hero">查看运行队列</button>
+              <a class="btn" href="#sec-files">文件管理</a>
+            </div>
+          </div>
+
+        </div>
+
+
+        <div id="ov-stats" class="stat-grid"></div>
+
+        <h2 class="shelf-title" id="shelf-title">学习平台</h2>
+        <div class="shelf-grid" id="ov-shelf" aria-labelledby="shelf-title">
+          <article class="scard">
+            <h3 class="scard-name">学习通</h3>
+            <p class="scard-sub">作业、考试、章节测验与任务点</p>
+            <div class="scard-media" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h8M8 11h5"/></svg>
+            </div>
+            <div class="scard-foot"><span class="scard-avail">待办与进度</span><button class="btn btn-primary" type="button" data-goto="cx">打开学习通</button></div>
+          </article>
+          <article class="scard">
+            <h3 class="scard-name">传智</h3>
+            <p class="scard-sub">章节作业、客观题与本地复习</p>
+            <div class="scard-media" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/><path d="M13 4l-2 16"/></svg>
+            </div>
+            <div class="scard-foot"><span class="scard-avail">微信扫码登录</span><button class="btn btn-primary" type="button" data-goto="ityxb">打开传智</button></div>
+          </article>
+          <article class="scard">
+            <h3 class="scard-name">雨课堂</h3>
+            <p class="scard-sub">进班级、看当前题、课堂作答</p>
+            <div class="scard-media" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <div class="scard-foot"><span class="scard-avail">浏览器内操作</span><button class="btn" type="button" data-goto="yuketang">打开雨课堂</button></div>
+          </article>
+          <article class="scard">
+            <h3 class="scard-name">智慧树</h3>
+            <p class="scard-sub">智慧树、职教云课程与任务</p>
+            <div class="scard-media" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9m0 4c0-4.4 3.1-7 8-7v2c0 4.3-3.1 7-8 7m0-3c0-5.5-3-9-8-9v2c0 4.8 3.1 8 8 8"/></svg>
+            </div>
+            <div class="scard-foot"><span class="scard-avail">账号与课程</span><button class="btn" type="button" data-goto="zhs">打开智慧树</button></div>
+          </article>
+          <article class="scard">
+            <h3 class="scard-name">易班</h3>
+            <p class="scard-sub">签到、点赞、评论、AI 发帖与网薪</p>
+            <div class="scard-media" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-3A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></svg>
+            </div>
+            <div class="scard-foot"><span class="scard-avail">社区任务与网薪</span><button class="btn" type="button" data-goto="yiban">打开易班</button></div>
+          </article>
+        </div>
+
+        <div class="ov-grid">
+          <div class="panel accent-pink">
+            <div class="panel-head">
+              <div class="panel-title">待办看板</div>
+              <div class="panel-sub">当前课程的作业、考试、AI 实践与任务点</div>
+              <div class="spacer"></div>
+              <button class="btn btn-sm" type="button" id="ov-refresh-board">刷新看板</button>
+            </div>
+            <div class="panel-body"><div id="ov-course"></div><div id="ov-board"></div></div>
+          </div>
+          <div class="panel accent-cyan">
+            <div class="panel-head">
+              <div class="panel-title">运行队列</div>
+              <div class="panel-sub">正在跑与待确认的任务</div>
+              <div class="spacer"></div>
+              <button class="btn btn-sm" type="button" id="ov-goto-run">去运行区</button>
+            </div>
+            <div class="panel-body" id="ov-jobs"></div>
+          </div>
+        </div>
+
+        <section class="panel files-panel" id="sec-files" aria-labelledby="files-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="files-title">文件管理</h2>
+            <div class="panel-sub">查看和重新下载本机生成的复习 Word。</div>
+          </div>
+          <div class="panel-body">
+            <div class="row-actions">
+              <button class="btn" type="button" id="files-refresh">刷新列表</button>
+              <button class="btn" type="button" id="files-open">打开导出目录</button>
+            </div>
+            <p class="hint" id="files-status" role="status"></p>
+            <ul class="files-list" id="files-list" aria-label="已导出的 Word" hidden></ul>
+          </div>
+        </section>
+
+        <section class="why-sec">
+          <div class="section-head">
+            <h2 class="section-title">哪些能一键处理？<span class="t-soft">按题型选择处理方式，复习另走本地记录。</span></h2>
+          </div>
+          <div class="why-grid">
+            <article class="why-card"><span aria-hidden="true" class="why-ic why-ic-blue"><svg viewBox="0 0 28 28"><path d="M14 3.5l8.5 3.2v6.4c0 5.4-3.6 9.7-8.5 11.4-4.9-1.7-8.5-6-8.5-11.4V6.7z"/><path d="M10.4 13.9l2.5 2.5 4.8-5"/></svg></span><h3 class="why-title">官方接口，不硬爬</h3><p class="why-body">学习通、传智都走站点自己的接口；需要浏览器时用受控 Edge，不注入脚本、不改页面。</p></article>
+            <article class="why-card"><span aria-hidden="true" class="why-ic why-ic-orange"><svg viewBox="0 0 28 28"><path d="M15.5 3.5L6.5 15.6h6.4l-1.4 8.9 9-12.1h-6.4z"/></svg></span><h3 class="why-title">需要动手时，回到原平台</h3><p class="why-body">支持的题型照常一键处理。Word、附件和不支持的题型由你使用自选模型协助，在原平台完成。</p></article>
+            <article class="why-card"><span aria-hidden="true" class="why-ic why-ic-green"><svg viewBox="0 0 28 28"><path d="M14 3.5l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.3 3.2 1.3 3.2-3 1.7-.9 3.3-3.4-.4L14 24.5l-2.6-2.2-3.4.4-.9-3.3-3-1.7 1.3-3.2-1.3-3.2 3-1.7.9-3.3 3.4.4z"/><path d="M10.2 14.2l2.6 2.6 5-5.2"/></svg></span><h3 class="why-title">答案读回自检</h3><p class="why-body">填完把页面答案读回来比对，不一致自动重填一次，不靠「看起来填上了」。</p></article>
+            <article class="why-card"><span aria-hidden="true" class="why-ic why-ic-blue"><svg viewBox="0 0 28 28"><rect x="4.5" y="8" width="19" height="14" rx="2.5"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h5.6A2.2 2.2 0 0 1 19 6.2V8M14 14v4"/></svg></span><h3 class="why-title">账号与数据只在本机</h3><p class="why-body">密码与 Cookie 用 Windows DPAPI 加密放在 data 下，不上传；日志只写本地。</p></article>
+            <article class="why-card"><span aria-hidden="true" class="why-ic why-ic-orange"><svg viewBox="0 0 28 28"><path d="M6 4.5h11l5 5v14H6z"/><path d="M17 4.5v5h5M10 15h8M10 19h6"/></svg></span><h3 class="why-title">复习只用本地记录</h3><p class="why-body">选一门已归档课程，按知识点生成 Word。导出不开始新作答，也不生成答案。</p></article>
+            <article class="why-card"><span aria-hidden="true" class="why-ic why-ic-green"><svg viewBox="0 0 28 28"><rect x="3.5" y="5" width="9" height="9" rx="2"/><rect x="15.5" y="5" width="9" height="9" rx="2"/><rect x="3.5" y="16.5" width="9" height="8" rx="2"/><rect x="15.5" y="16.5" width="9" height="8" rx="2"/></svg></span><h3 class="why-title">一个窗口管所有平台</h3><p class="why-body">学习通、传智、雨课堂、智慧树、易班都在同一套界面里，状态与队列共用一处。</p></article>
+          </div>
+        </section>
+
+        <div class="panel accent-yellow" >
+          <div class="panel-head">
+            <div class="panel-title">最近任务</div>
+            <div class="panel-sub">最近一次批量运行的结果</div>
+          </div>
+          <div class="panel-body" id="ov-recent"></div>
+        </div>
+      </section>
+    </div>
+
+    
+    <div class="view" data-view="cx" id="view-cx">
+      <section class="hero hero-compact" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-sticker">学习通工作台</span></p>
+          <h1 class="hero-title">课程待办与运行</h1>
+          <p class="hero-desc">查看学习通课程和运行记录。需要上传 Word、附件或手动作答时，请按任务提示完成。</p>
+        </div>
+
+      </section>
+
+      <nav class="sub-tabs" id="cx-subtabs" aria-label="学习通区块" hidden></nav>
+
+      <div class="flow" aria-label="作业处理流程">
+        <button type="button" class="flow-step" data-flow="connect"><span class="n">1</span>登录与接口</button>
+        <div class="flow-sep"></div>
+        <button type="button" class="flow-step" data-flow="board"><span class="n">2</span>挑待办</button>
+        <div class="flow-sep"></div>
+        <button type="button" class="flow-step" data-flow="run"><span class="n">3</span>AI 作答</button>
+        <div class="flow-sep"></div>
+        <button type="button" class="flow-step" data-flow="confirm"><span class="n">4</span>你确认提交</button>
+      </div>
+
+      <section class="section" id="sec-board">
+        <div class="section-head">
+          <h2 class="section-title"><span class="sec-num sec-num-pink">1</span>课程待办<span class="t-soft">选课后查看作业、考试、AI 实践与任务点。支持一键的项目排在前面。</span></h2>
+          <div class="section-actions">
+            <button class="btn" id="btn-refresh-board" type="button">刷新待办</button>
+          </div>
+        </div>
+        <div id="board-course"></div>
+        <div id="board-summary"></div>
+        <div id="board-filters"></div>
+        <div id="board-list"></div>
+
+        <details id="course-works" hidden>
+          <summary>查看本课程的作业备用列表</summary>
+          <div id="works-toolbar"></div>
+          <div id="works-groups"></div>
+        </details>
+      </section>
+
+      <section class="section" id="sec-run">
+        <div class="section-head">
+          <h2 class="section-title"><span class="sec-num sec-num-cyan">2</span>运行与日志<span class="t-soft">进度、暂停卡与实时日志；遇到主观题、验证码或交卷前，它会停下来等你。</span></h2>
+          <div class="section-actions">
+            <button class="btn" id="btn-refresh-works" type="button">刷新作业列表</button>
+          </div>
+        </div>
+        <div class="run-layout">
+          <div class="run-main">
+            <div id="run-status"></div>
+            <div id="run-paused"></div>
+            <div id="run-jobs"></div>
+          </div>
+          <aside class="run-side" id="run-log" aria-label="实时日志"></aside>
+        </div>
+      </section>
+
+      <section class="section" id="sec-export" aria-labelledby="cx-review-title">
+        <div class="section-head">
+          <h2 class="section-title" id="cx-review-title">从本地记录，到复习 Word<span class="t-soft">按课程选择，只整理已经留存的题目。</span></h2>
+        </div>
+        <div class="panel review-card" id="export-course-body"></div>
+      </section>
+
+      <section class="section" id="sec-connect">
+        <div class="section-head">
+          <h2 class="section-title"><span class="sec-num">4</span>连接设置<span class="t-soft">一份 API 可以切换不同模型；AI 密钥与账号只保存在本机。</span></h2>
+        </div>
+        <div class="connect-grid" id="connect-body"></div>
+      </section>
+    </div>
+
+    
+    <div class="view" data-view="zhs" id="view-zhs" hidden>
+      <section class="section" id="sec-zhs">
+        <header class="hero platform-hero">
+          <div class="hero-copy">
+            <h1 class="hero-title">智慧树 · 职教云</h1>
+            <p class="hero-desc">扫码登录后查看课程和任务；生成的答案仅供预览。</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn" id="btn-studia-start" type="button">启动后端</button>
+            <button class="btn" id="btn-studia-refresh" type="button">刷新</button>
+          </div>
+        </header>
+        <div id="studia-status"></div>
+        <div id="studia-platforms"></div>
+        <div id="studia-courses"></div>
+        <div id="studia-tasks"></div>
+        <div id="studia-jobs"></div>
+      </section>
+    </div>
+
+    
+    <div class="view" data-view="ityxb" id="view-ityxb" hidden>
+      <section class="section" id="sec-ityxb">
+        <header class="hero platform-hero">
+          <div class="hero-copy">
+            <h1 class="hero-title">传智高校学习平台</h1>
+            <p class="hero-desc">登录后查看课程作业，也可以从本地记录整理复习资料。</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn" id="btn-ityxb-refresh" type="button">刷新状态</button>
+          </div>
+        </header>
+        <div class="callout callout-ok"><span class="callout-icon">i</span><div class="callout-body"><b>传智（stu.ityxb.com）</b> 是独立的「传智高校学习平台」，支持账号密码与微信扫码登录。班级与课堂互动请切到「雨课堂」页签。</div></div>
+        <div class="ityxb-grid">
+          <div id="ityxb-status"></div>
+          <div id="ityxb-login"></div>
+        </div>
+        <div id="ityxb-works"></div>
+        <div id="ityxb-jobs"></div>
+        <section class="review-section" id="ityxb-export-panel" aria-labelledby="ityxb-review-title">
+          <h3 id="ityxb-review-title">本地复习记录</h3>
+          <div class="panel review-card" id="ityxb-export-body"></div>
+        </section>
+
+      </section>
+    </div>
+
+    
+    <div class="view" data-view="yuketang" id="view-yuketang" hidden>
+      <section class="section">
+        <header class="hero platform-hero">
+          <div class="hero-copy">
+            <h1 class="hero-title">雨课堂</h1>
+            <p class="hero-desc">查找班级、查看课堂当前题目和本地复习记录。</p>
+          </div>
+        </header>
+        <div class="callout callout-warn"><span class="callout-icon">!</span><div class="callout-body"><b>实验性功能</b>：雨课堂页面结构随版本变化，第一次使用请盯着受控浏览器窗口；读不到题目时把页面截图发我。</div></div>
+        <div class="ityxb-grid">
+          <div class="panel accent-cyan">
+            <div class="panel-head">
+              <h3 class="panel-title">登录与班级</h3>
+              <button class="btn btn-ghost" type="button" id="btn-ykt-open">打开登录页</button>
+            </div>
+            <div class="panel-body" id="yuketang-status"></div>
+          </div>
+          <div class="panel accent-pink">
+            <div class="panel-head"><h3 class="panel-title">课堂操作</h3></div>
+            <div class="panel-body">
+              <div class="row-actions">
+                <button class="btn btn-ghost" type="button" id="btn-ykt-check">检查登录</button>
+                <button class="btn btn-ghost" type="button" id="btn-ykt-classes">刷新班级</button>
+                <button class="btn btn-ghost" type="button" id="btn-ykt-question">读取当前题目</button>
+                <button class="btn btn-primary" type="button" id="btn-ykt-answer">AI 作答当前题</button>
+              </div>
+              <div id="yuketang-classes"></div>
+              <div id="yuketang-question"></div>
+            </div>
+          </div>
+        </div>
+        <section class="review-section" aria-labelledby="yuketang-review-title">
+          <h3 id="yuketang-review-title">本地复习记录</h3>
+          <div class="panel review-card" id="yuketang-export-body"></div>
+        </section>
+      </section>
+    </div>
+
+    
+    <div class="view" data-view="yiban" id="view-yiban" hidden>
+      <section class="section" id="sec-yiban">
+        <header class="hero platform-hero">
+          <div class="hero-copy">
+            <h1 class="hero-title">易班</h1>
+            <p class="hero-desc">查看登录状态与社区任务设置。遇到验证时，在浏览器中完成。</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn" id="btn-yiban-refresh" type="button">刷新状态</button>
+            <button class="btn btn-primary" id="btn-yiban-run" type="button">运行易班任务</button>
+          </div>
+        </header>
+        <div class="yiban-grid">
+          <div class="yiban-col">
+            <div id="yiban-status"></div>
+            <div id="yiban-login"></div>
+          </div>
+          <div class="yiban-col">
+            <div id="yiban-config"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    
+    <div class="view" data-view="settings" id="view-settings" hidden>
+      <section class="section" id="sec-settings">
+        <header class="hero platform-hero">
+          <div class="hero-copy">
+            <h1 class="hero-title">设置与隐私</h1>
+            <p class="hero-desc">查看本地数据目录，调整提交策略及其他偏好。</p>
+          </div>
+        </header>
+        <div id="settings-body"></div>
+      </section>
+
+      <section class="section" id="sec-skills">
+        <div class="section-head">
+          <h2 class="section-title"><span class="sec-num sec-num-yellow">2</span>技巧库<span class="t-soft">各平台怎么用、怎么答对；只做提醒，不做考试自动化。</span></h2>
+        </div>
+
+        <div class="tips-grid">
+          <article class="panel tip-card">
+            <div class="card-head tip-head tip-cx">
+              <div class="card-title">学习通（超星）</div>
+              <span class="chip chip-pink">作业 / 章节测验</span>
+            </div>
+            <div class="card-body">
+              <p class="tip-kicker">机制</p>
+              <ul class="tip-list">
+                <li>作业有作答次数限制，章节测验多数只能提交一次；页面允许“暂存”，提交前可以反复改。</li>
+                <li>旧版测验的选项顺序会被打乱，别背 A/B/C/D 的位置，记内容。</li>
+                <li>考试进入即开始计时，且有切屏/抓拍限制，不适合交给脚本。</li>
+              </ul>
+              <p class="tip-kicker">提分</p>
+              <ul class="tip-list">
+                <li>先做有把握的题，把不确定的标记出来，最后集中处理。</li>
+                <li>多选题按“确定一个选一个”的策略，避免整题归零。</li>
+                <li>考后用「资料 → 错题集」把错题重做一遍，比再刷十套新题有效。</li>
+              </ul>
+              <p class="tip-note">AI 用法：让它解释“为什么错”，再让它出 3 道同类题，而不是直接抄答案。</p>
+            </div>
+          </article>
+
+          <article class="panel tip-card">
+            <div class="card-head tip-head tip-mooc">
+              <div class="card-title">中国大学 MOOC</div>
+              <span class="chip chip-blue">单元测验 / 讨论</span>
+            </div>
+            <div class="card-body">
+              <p class="tip-kicker">机制</p>
+              <ul class="tip-list">
+                <li>单元测验与作业通常带截止时间，部分课程允许多次提交并取最高分（以课程说明为准）。</li>
+                <li>测验题多来自视频里的原话和课件，字幕/讲义比“题库”可靠。</li>
+                <li>讨论区计分看的是有效发言，水贴通常不算。</li>
+              </ul>
+              <p class="tip-kicker">提分</p>
+              <ul class="tip-list">
+                <li>开课前把“评分标准”截图存好，按分值分配时间。</li>
+                <li>每章看完写三行小结：定义、公式、易错点，测验前只翻这三行。</li>
+                <li>多次提交的测验，先低风险提交一次拿保底分，再冲击高分。</li>
+              </ul>
+              <p class="tip-note">课件 PDF 可以下载，离线整理成一本“关键词手册”最省时间。</p>
+            </div>
+          </article>
+
+          <article class="panel tip-card">
+            <div class="card-head tip-head tip-zhs">
+              <div class="card-title">智慧树（知到）</div>
+              <span class="chip chip-cyan">章节测验 / 见面课</span>
+            </div>
+            <div class="card-body">
+              <p class="tip-kicker">机制</p>
+              <ul class="tip-list">
+                <li>进度按视频有效观看时长统计，拖进度条通常不计入。</li>
+                <li>章节测验的题干往往就是视频原句，见面课另有签到与课堂问答。</li>
+                <li>问答区（论坛）可以按课程关键词搜同题讨论。</li>
+              </ul>
+              <p class="tip-kicker">提分</p>
+              <ul class="tip-list">
+                <li>用 1.5–2 倍速配字幕看，遇到“定义/分类/特点”处暂停记一行。</li>
+                <li>测验前先过一遍本章 PPT 的标题层级，回忆比重复观看快。</li>
+                <li>见面课当堂记下老师强调的点，往往就是测验重点。</li>
+              </ul>
+              <p class="tip-note">视频与见面课只做提醒和跳转，不做自动播放；签到、答题请自己完成。</p>
+            </div>
+          </article>
+
+          <article class="panel tip-card">
+            <div class="card-head tip-head tip-icve">
+              <div class="card-title">职教云（智慧职教）</div>
+              <span class="chip chip-purple">任务点 / 作业</span>
+            </div>
+            <div class="card-body">
+              <p class="tip-kicker">机制</p>
+              <ul class="tip-list">
+                <li>课程按“任务点”组织：课件、视频、测验各算一个，漏一个就显示未完成。</li>
+                <li>作业常要求上传文档或图片，格式不符会判 0 分。</li>
+                <li>部分课程有“课前/课后”两段任务，截止时间不同。</li>
+              </ul>
+              <p class="tip-kicker">提分</p>
+              <ul class="tip-list">
+                <li>打开课程先看“考核方式”和权重，把时间花在占比高的任务上。</li>
+                <li>提交前按老师给的模板检查：封面、命名、页数、文件格式。</li>
+                <li>任务点按顺序刷，避免前面没完成导致后面不计分。</li>
+              </ul>
+              <p class="tip-note">Word、附件和不支持的题型请回原平台完成。需要协助时，可自行使用 DeepSeek Harness 等模型。</p>
+            </div>
+          </article>
+
+          <article class="panel tip-card">
+            <div class="card-head tip-head tip-yiban">
+              <div class="card-title">易班</div>
+              <span class="chip chip-yellow">网薪 / 微社区</span>
+            </div>
+            <div class="card-body">
+              <p class="tip-kicker">机制</p>
+              <ul class="tip-list">
+                <li>签到、点赞、评论、发帖都能拿网薪，但都有日上限，评论有 60 秒间隔。</li>
+                <li>发帖标题上限 30 字，内容会进审核；无关内容容易被删。</li>
+                <li>新设备登录需要短信验证码，点选验证码只能用浏览器过。</li>
+              </ul>
+              <p class="tip-kicker">提分</p>
+              <ul class="tip-list">
+                <li>先「读取组织 / 版块」，把发帖位置定在学院或班级版块，不要发错区。</li>
+                <li>内容写具体事（活动通知、学习心得），比空泛口号更容易过审。</li>
+                <li>每天固定时间做一轮签到+点赞，比攒到最后一天刷更稳。</li>
+              </ul>
+              <p class="tip-note">发帖是公开动作：先用 1 篇小数量试水，确认内容合适再放大。</p>
+            </div>
+          </article>
+
+          <article class="panel tip-card">
+            <div class="card-head tip-head tip-general">
+              <div class="card-title">通用：把 AI 用在“学会”上</div>
+              <span class="chip chip-green">方法</span>
+            </div>
+            <div class="card-body">
+              <p class="tip-kicker">三步法</p>
+              <ul class="tip-list">
+                <li>① 先自己做一遍，标出卡住的题；② 让 AI 只讲卡住的那几题；③ 合上答案复述一遍解题思路。</li>
+                <li>做题前先让 AI 出“同类题”练手，比直接看解析记得牢。</li>
+                <li>错题按“知识点”归类，一周后只重做错题。</li>
+              </ul>
+              <p class="tip-kicker">边界</p>
+              <ul class="tip-list">
+                <li>考试、限时测验、需要签名的场景不建议自动化：风险最高，也最容易出事故。</li>
+                <li>提交前一定核对：题号、选项、附件、字数；AI 会犯错。</li>
+                <li>遵守学校规定与平台条款，后果由使用者承担。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="foot-cols" aria-label="页脚导航">
+        <div class="foot-col">
+          <h3>平台</h3>
+          <button type="button" data-goto="cx">学习通</button>
+          <button type="button" data-goto="ityxb">传智 · 高校学习平台</button>
+          <button type="button" data-goto="yuketang">雨课堂</button>
+          <button type="button" data-goto="yiban">易班</button>
+          <button type="button" data-goto="zhs">智慧树 / 职教云</button>
+        </div>
+        <div class="foot-col">
+          <h3>能做什么</h3>
+          <button type="button" data-goto="cx">待办列表与批量自动完成</button>
+          <button type="button" class="quick-link" data-anchor="sec-export">导出复习 Word</button>
+          <button type="button" data-goto="settings">目标正确率与高正确率</button>
+          <button type="button" data-goto="overview">运行队列与待确认</button>
+        </div>
+        <div class="foot-col">
+          <h3>使用与安全</h3>
+          <button type="button" data-goto="settings">连接设置</button>
+          <button type="button" data-goto="settings">数据与隐私</button>
+          <span>DPAPI 加密 · 数据只在本机</span>
+          <span>考试只填不交卷</span>
+        </div>
+        <div class="foot-col">
+          <h3>关于</h3>
+          <span>版本 1.26.0</span>
+          <span>作者 Yu Mile</span>
+          <span>仅供学术交流，禁止商用</span>
+          <span><kbd>Ctrl</kbd> + <kbd>K</kbd> 命令面板</span>
+        </div>
+      </nav>
+      <div class="foot-notes">
+        <p>使用本工具产生的作业内容、学术诚信与账号风险由使用者自行承担；请遵守学校规定与平台条款。AI 生成内容可能有误，提交前请核对。</p>
+        <p class="footer-copyright">1.27.0 · © 2026 Yu Mile · Powered by DeepSeek（AI 辅助开发）</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="cmdk-panel">
+      <div class="cmdk-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="cmdk-input" id="cmdk-input" aria-label="搜索页面或操作" placeholder="搜索页面、操作…" autocomplete="off" spellcheck="false">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
+      <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 移动</span><span><kbd>↵</kbd> 执行</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> 呼出</span></div>
+    </div>
+  </div>
+
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+  <div class="modal-root" id="modal-root" hidden></div>
+  <script src="./app.js?v=1.27.0-workspace"></script>
+</body>
+</html>

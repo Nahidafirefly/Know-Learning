@@ -1,0 +1,8 @@
+lxml==6.1.0
+numpy
+opencv-python-headless
+pycryptodome
+requests==2.31.0
+python-docx
+rich
+prompt_toolkit

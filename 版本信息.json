@@ -1,0 +1,15 @@
+{
+  "产品": "Know Learning · 绿色免安装版",
+  "版本": "v1.27.0",
+  "作者": "Yu Mile",
+  "版权": "Copyright (c) 2026 Yu Mile",
+  "协议": "仅供学术交流、禁止商用（详见 LICENSE）",
+  "PoweredBy": "DeepSeek（AI 辅助开发）",
+  "构建时间": "2026-12-08T10:03:11Z",
+  "构建机器": "LsyuanY7000P",
+  "运行平台": "Windows 10/11 x64",
+  "内置模块": "app / cx / engine / plat / ui / studia",
+  "说明": "程序目录可整目录复制；data/ 与 logs/ 为运行数据；卸载=删除目录",
+  "version": "v1.27.0",
+  "buildTime": "2026-12-08T10:03:11Z"
+}
